@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply box-border bg-mainBackgroundColor;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-[4px];
+  }
+
+  ::-webkit-scrollbar:horizontal {
+    @apply h-[8px];
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-xl bg-violet-400;
+  }
+}
+
+@layer components {
+  .hover-top-elevation {
+    @apply shadow-md transition-transform duration-300 ease-out hover:-translate-y-3 hover:shadow-lg;
+  }
+
+  .toast-layout {
+    @apply h-5 w-5 md:h-[25px] md:w-[25px];
+  }
+
+  /* button */
+  .common-button-style {
+    @apply flex shrink-0 items-center justify-center px-3 py-2 transition-all duration-300;
+  }
+  .with-icon-button {
+    @apply gap-2 stroke-[3px];
+  }
+  .primary-button {
+    @apply common-button-style rounded-xl bg-violet-200 text-bold-18 text-violet-500 hover:bg-violet-500 hover:text-white hover:ring-2 hover:ring-violet-500;
+  }
+  .secondary-button {
+    @apply common-button-style rounded-full bg-white text-bold-18 text-violet-500 ring-2 ring-violet-500 hover:bg-violet-500 hover:text-white;
+  }
+  .micro-button {
+    @apply scale-[70%] rounded-md bg-violet-200 stroke-[2px] p-1 text-violet-500 opacity-40 transition-opacity ease-in hover:opacity-100;
+  }
+}
+/* rounded-md bg-violet-50 stroke-[2px] p-1 text-violet-400 opacity-50 transition-opacity ease-in hover:opacity-100 */
+
+@layer utilities {
+  /* filter */
+  .filter-yellow {
+    filter: brightness(0) saturate(100%) invert(60%) sepia(80%) saturate(584%) hue-rotate(358deg)
+      brightness(102%) contrast(109%);
+  }
+  .filter-violet-400 {
+    filter: brightness(0) saturate(100%) invert(63%) sepia(40%) saturate(4213%) hue-rotate(215deg)
+      brightness(102%) contrast(96%);
+  }
+
+  /* z-index */
+  .backdrop-z-index {
+    @apply z-[10];
+  }
+  .overlay-z-index {
+    @apply z-[11];
+  }
+  .toast-z-index {
+    @apply z-[12];
+  }
+}
